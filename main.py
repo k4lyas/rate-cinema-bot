@@ -13,7 +13,7 @@ from aiogram.exceptions import TelegramConflictError
 from aiogram.types import BotCommand
 
 from bot.config import BOT_TOKEN, LOCK_PATH, LOG_FILE
-from bot.db import init_db
+from bot.db import close_db, init_db
 from bot.handlers import router, tmdb
 
 logging.basicConfig(
@@ -98,6 +98,7 @@ async def main():
             await asyncio.sleep(5)
     finally:
         await tmdb.close()
+        await close_db()
         if health_runner is not None:
             await health_runner.cleanup()
 

@@ -14,6 +14,10 @@ if not TMDB_API_KEY:
 
 DATA_DIR = os.path.join(BASE_DIR, "data")
 DB_PATH = os.path.join(DATA_DIR, "cinema.db")
+DATABASE_URL = (os.getenv("DATABASE_URL") or "").strip()
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://") :]
+
 LOG_FILE = os.path.join(BASE_DIR, "bot.log")
 LOCK_PATH = os.path.join(BASE_DIR, ".cinema_bot.lock")
 
