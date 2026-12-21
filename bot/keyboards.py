@@ -46,12 +46,7 @@ def build_media_card_keyboard(
     ]
 
     if back_source == "rand":
-        rows.append(
-            [
-                InlineKeyboardButton(text="🎲 Другой фильм", callback_data="random"),
-                InlineKeyboardButton(text="❌ Закрыть", callback_data="close"),
-            ]
-        )
+        rows.append([InlineKeyboardButton(text="❌ Закрыть", callback_data="close")])
     else:
         back_labels = {
             "search": "🔙 К результатам поиска",
