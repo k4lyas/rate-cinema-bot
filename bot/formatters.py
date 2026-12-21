@@ -101,15 +101,12 @@ def format_stats(stats: dict) -> str:
 
     dist = stats["distribution"]
     if dist:
-        max_cnt = max(dist.values())
         lines.append("")
         lines.append("📈 <b>Распределение оценок:</b>")
         for score in range(10, 0, -1):
             cnt = dist.get(score, 0)
             if cnt == 0:
                 continue
-            bar_len = max(1, round((cnt / max_cnt) * 8))
-            bar = "🟦" * bar_len
-            lines.append(f"<code>{score:>2}/10</code> {bar} {cnt}")
+            lines.append(f"<code>{score:>2}/10</code> — <b>{cnt}</b>")
 
     return "\n".join(lines)
